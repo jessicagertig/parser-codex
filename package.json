@@ -1,0 +1,17 @@
+{
+  "name": "ts-markdown-parser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "npm run build && node --experimental-strip-types scripts/verify.ts",
+    "verify:parser": "node --experimental-strip-types scripts/verify.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

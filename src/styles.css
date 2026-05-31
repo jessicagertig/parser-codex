@@ -1,0 +1,270 @@
+:root {
+  color: #1c2430;
+  background: #f2f4f7;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --panel: #ffffff;
+  --panel-border: #cfd6df;
+  --muted: #657386;
+  --link: #0b64c0;
+  --link-hover: #084f98;
+  --code-bg: #e8edf3;
+  --code-border: #aeb9c6;
+  --note-bg: #f8fafc;
+  --spoiler-fill: #1c2430;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: calc(100vh - 32px);
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--panel-border);
+  background: #f8fafc;
+}
+
+.pane-header h1,
+.pane-header h2 {
+  margin: 0;
+  color: #253142;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+#markdown-input {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  resize: none;
+  border: 0;
+  outline: none;
+  padding: 18px;
+  color: #182230;
+  background: #fbfcfe;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+#markdown-input:focus {
+  box-shadow: inset 0 0 0 2px #84b5ed;
+}
+
+.markdown-preview {
+  min-width: 0;
+  overflow: auto;
+  padding: 18px;
+  color: #1c2430;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.md-paragraph {
+  margin: 0 0 1rem;
+}
+
+.md-paragraph:last-child,
+.md-list:last-child,
+.md-code-block:last-child,
+.md-quote:last-child {
+  margin-bottom: 0;
+}
+
+.md-link,
+.md-note-toggle {
+  color: var(--link);
+}
+
+.md-link:hover,
+.md-note-toggle:hover {
+  color: var(--link-hover);
+}
+
+.md-image {
+  display: block;
+  max-width: min(100%, 520px);
+  height: auto;
+  margin: 12px 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.md-list {
+  margin: 0 0 1rem 1.3rem;
+  padding-left: 1.1rem;
+}
+
+.md-list .md-list {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.md-list li {
+  margin: 0.18rem 0;
+}
+
+.md-hr {
+  height: 1px;
+  margin: 1.25rem 0;
+  border: 0;
+  background: #aeb9c6;
+}
+
+.md-quote {
+  margin: 0.2rem 0 1rem;
+  padding: 0.65rem 0 0.65rem 1rem;
+  border-left: 4px solid #7b8da3;
+  color: #3e4b5c;
+  background: #f4f7fa;
+}
+
+.md-inline-code,
+.md-code-block {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.md-inline-code {
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-size: 0.92em;
+}
+
+.md-code-block {
+  overflow: auto;
+  margin: 0 0 1rem;
+  padding: 14px;
+  border: 1px solid var(--code-border);
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: #172033;
+  line-height: 1.45;
+  white-space: pre;
+}
+
+.md-code-block code {
+  font: inherit;
+}
+
+.md-note {
+  display: inline;
+}
+
+.md-note-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.md-note-toggle:focus-visible,
+.md-spoiler:focus-visible {
+  outline: 2px solid #84b5ed;
+  outline-offset: 2px;
+}
+
+.md-note-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.md-note-body {
+  margin: 0.45rem 0 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border-left: 3px solid #86a6ce;
+  background: var(--note-bg);
+  color: #1f2937;
+}
+
+.md-note-body:not([hidden]) {
+  display: block;
+}
+
+.md-note-body > :last-child {
+  margin-bottom: 0;
+}
+
+.md-spoiler {
+  border-radius: 3px;
+  background: var(--spoiler-fill);
+  color: transparent;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.md-spoiler.is-revealed {
+  background: transparent;
+  color: inherit;
+}
+
+.md-spoiler:not(.is-revealed) .md-inline-code {
+  background: transparent;
+  color: transparent;
+}
+
+.md-broken-link,
+.md-broken-image {
+  color: #a13f15;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(360px, 48vh) minmax(360px, 1fr);
+  }
+
+  .pane {
+    min-height: 0;
+  }
+}

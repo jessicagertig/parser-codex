@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Markdown Renderer</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="pane editor-pane" aria-labelledby="editor-title">
+        <div class="pane-header">
+          <h1 id="editor-title">Source</h1>
+        </div>
+        <textarea id="markdown-input" spellcheck="false"></textarea>
+      </section>
+
+      <section class="pane preview-pane" aria-labelledby="preview-title">
+        <div class="pane-header">
+          <h2 id="preview-title">Preview</h2>
+        </div>
+        <div id="markdown-preview" class="markdown-preview"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
